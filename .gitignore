@@ -1,0 +1,21 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Input and generated datasets are private by default.
+data/*
+!data/example_input.csv
+outputs/
+*.xlsx
+*.xls
+*.csv
+!data/example_input.csv
+*.log
+
+.DS_Store
+Thumbs.db
