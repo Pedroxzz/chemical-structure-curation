@@ -1,5 +1,6 @@
 import ast
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -33,6 +34,43 @@ class CurationTests(unittest.TestCase):
         )
         embedded_source = ast.literal_eval(assignment.split("=", 1)[1].strip())
         self.assertEqual(embedded_source, (ROOT / "src" / "chemical_curation.py").read_bytes())
+
+    def test_notebook_upload_and_download_work_in_local_jupyter(self):
+        notebook = json.loads(
+            (ROOT / "chemical_structure_curation.ipynb").read_text(
+                encoding="utf-8"
+            )
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary = Path(temporary_directory)
+            (temporary / "data").mkdir()
+            workspace = temporary / "workspace"
+            workspace.mkdir()
+            (temporary / "data" / "example_input.csv").write_bytes(
+                (ROOT / "data" / "example_input.csv").read_bytes()
+            )
+            namespace = {"engine": curation, "workspace": workspace}
+            old_cwd = Path.cwd()
+            try:
+                os.chdir(temporary)
+                exec("".join(notebook["cells"][2]["source"]), namespace)
+                self.assertFalse(namespace["IS_COLAB"])
+                self.assertEqual(
+                    len(namespace["preview"]),
+                    len(curation.read_input(ROOT / "data" / "example_input.csv")),
+                )
+                exec("".join(notebook["cells"][3]["source"]), namespace)
+                first_output = namespace["output_path"]
+                self.assertTrue(first_output.is_file())
+                self.assertEqual(first_output.parent.parent, temporary / "outputs")
+                exec("".join(notebook["cells"][3]["source"]), namespace)
+                second_output = namespace["output_path"]
+                self.assertTrue(second_output.is_file())
+                self.assertNotEqual(first_output, second_output)
+                self.assertTrue(first_output.is_file())
+                exec("".join(notebook["cells"][5]["source"]), namespace)
+            finally:
+                os.chdir(old_cwd)
 
     def test_equivalent_smiles_share_exact_group_without_merging_records(self):
         source = pd.DataFrame(

@@ -29,7 +29,7 @@ The notebook setup cell installs or checks these pinned packages. The same versi
 - pandas **2.2.3**
 - openpyxl **3.1.5**
 
-The notebook uses `google.colab.files` for upload and download; run it in **Google Colab** as written. The Python engine can also be run locally from the command line.
+The notebook supports **Google Colab** and local **Jupyter/VS Code**. In Colab it uses the built-in upload and download controls; locally it reads the path entered in the upload cell and saves the workbook under `outputs/`. The Python engine can also be run locally from the command line.
 
 ## Input data
 
@@ -60,17 +60,29 @@ Input details:
 - Duplicate IDs are retained and flagged.
 - The implementation limits SMILES strings to 10,000 characters and parsed structures to 500 atoms. Tautomer enumeration is bounded at 256 tautomers and 512 transforms.
 
-## Running the notebook in Google Colab
+## Running the notebook
 
-1. Open [`chemical_structure_curation.ipynb`](chemical_structure_curation.ipynb) in Google Colab.
-2. Run notebook cells **1 through 5 in order**.
-3. In **1. Setup**, install/check dependencies and load the curation engine. No molecules are processed in this step.
-4. In **2. Upload dataset**, upload one `.xlsx` or `.csv` input file. The cell validates the file format and required columns, then previews up to five records.
-5. In **3. Run curation**, choose an output basename and whether to generate the full technical report. Both report modes run all five curation modules.
-6. In **4. Results**, inspect status counts, relationship-group counts, and previews of the input and records requiring manual review.
-7. In **5. Download results**, download the generated Excel workbook.
+1. Download or clone the repository. The GitHub notebook preview is for viewing; it does not execute notebook cells.
+2. Open [`chemical_structure_curation.ipynb`](chemical_structure_curation.ipynb) in Google Colab or in Jupyter/VS Code.
+3. Execute **1. Setup** to install/check dependencies and load the curation engine. No molecules are processed at setup.
 
-The input workbook is not overwritten. In Colab, the uploaded data and results are handled in the notebook's runtime; follow your institution's data-handling requirements before uploading sensitive or restricted data to a hosted environment.
+### In Google Colab
+
+1. In **2. Upload dataset**, use the upload control to select one `.xlsx` or `.csv` file.
+2. In **3. Run curation**, choose an output basename and whether to generate the full technical report.
+3. In **4. Results**, inspect status counts and previews.
+4. In **5. Download results**, download the generated workbook.
+
+### In local Jupyter or VS Code
+
+1. Open the notebook from the repository folder and select a Python kernel with permission to install/use the pinned dependencies.
+2. In **2. Upload dataset**, set `input_file` to the path of your `.xlsx` or `.csv` file. The default is `data/example_input.csv`; relative paths are resolved from the notebook's working directory.
+3. Run **3. Run curation** and **4. Results** as above.
+4. In **5. Download results**, the notebook saves the workbook under a unique `outputs/run_*/` folder and displays a file link. Repeated runs create separate folders and preserve earlier results.
+
+Both interfaces validate the input and preview up to five records.
+
+Both modes run all five curation modules and never overwrite the input workbook. In Colab, uploaded data are handled in the notebook runtime; follow institutional data-handling requirements before uploading sensitive or restricted data to a hosted environment.
 
 ## Running locally from the command line
 
@@ -105,7 +117,7 @@ Run the test suite with the standard library:
 python -m unittest discover -s tests -v
 ```
 
-The notebook embeds a copy of the engine so it can run on Colab without first installing this repository as a package. A test checks that the embedded copy matches `src/chemical_curation.py`; update both from the same source when changing the implementation.
+The notebook embeds a copy of the engine so it can run without installing this repository as a package. A test checks that the embedded copy matches `src/chemical_curation.py`; update both from the same source when changing the implementation.
 
 ## Interpreting record statuses
 
