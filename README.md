@@ -4,6 +4,8 @@
 
 Auditable workflow for conservative curation of chemical structures represented as SMILES. It provides a Python engine ([`src/chemical_curation.py`](src/chemical_curation.py)) and a Google Colab notebook ([`chemical_structure_curation.ipynb`](chemical_structure_curation.ipynb)) and uses RDKit to validate, normalize and compare structures.
 
+[![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1q_DVbyVnUig0R4Azu3OT8ADp6IVCQEl_?usp=sharing)
+
 The workflow is based on the chemical-structure-curation principles discussed by Fourches, Muratov and Tropsha (2010), DOI: [10.1021/ci100176x](https://doi.org/10.1021/ci100176x). It addresses structural data only; it does not curate biological activity data.
 
 > **Scope:** This software applies explicit operational rules and flags uncertain records for human review. It does not establish chemical identity, replace expert review, or demonstrate that a dataset is fit for a particular scientific application.
@@ -68,10 +70,12 @@ Input details:
 
 ### In Google Colab
 
-1. In **2. Upload dataset**, use the upload control to select one `.xlsx` or `.csv` file.
-2. In **3. Run curation**, choose an output basename and whether to generate the full technical report.
-3. In **4. Results**, inspect status counts and previews.
-4. In **5. Download results**, download the generated workbook.
+1. Open the notebook using the **Open in Google Colab** button above. If you do not have edit access, use **File → Save a copy in Drive**.
+2. Run **1. Setup** to install/check dependencies and load the curation engine.
+3. In **2. Upload dataset**, use the upload control to select one `.xlsx` or `.csv` file.
+4. In **3. Run curation**, choose an output basename and whether to generate the full technical report.
+5. In **4. Results**, inspect status counts and previews.
+6. In **5. Download results**, download the generated workbook.
 
 ### In local Jupyter or VS Code
 
