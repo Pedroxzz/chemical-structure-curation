@@ -33,6 +33,18 @@ The notebook setup cell installs or checks these pinned packages. The same versi
 
 The notebook supports **Google Colab** and local **Jupyter/VS Code**. In Colab it uses the built-in upload and download controls; locally it reads the path entered in the upload cell and saves the workbook under `outputs/`. The Python engine can also be run locally from the command line.
 
+## Static project website (GitHub Pages proof of concept)
+
+The static website is in [`docs/index.html`](docs/index.html). It introduces the project and links to the Colab notebook and source repository; it does not run RDKit or process uploaded structures. The chemistry workflow still runs in Colab or in a local Python environment.
+
+To publish this site from the `web` branch:
+
+1. In the GitHub repository, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**.
+2. Push the `web` branch. The workflow at [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys the contents of `docs/`.
+3. After the workflow succeeds, GitHub Pages shows the site URL in the workflow deployment environment and in **Settings → Pages**.
+
+The workflow is configured to run on pushes to `web`; the site is not live until the branch is pushed and Pages is enabled for the repository.
+
 ## Input data
 
 Upload exactly one `.xlsx` or `.csv` file in step 2.
